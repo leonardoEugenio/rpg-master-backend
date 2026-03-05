@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// MODELS ----------------------------------------------------
+
+model ServerDiscord {
+  id                   Int      @id @default(autoincrement())
+  server_id            Int
+  id_channel_mannager  String
+  id_channel_create_cp String
+  prefix               String   @default("!")
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+
+  // Relations
+  campaigns Campaign[]
+}
+
+model Campaign {
+  id         Int      @id @default(autoincrement())
+  tema       String
+  title      String
+  status     Boolean
+  channel_id String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  owner_id          Int
+  server_discord_id Int
+
+  // Relations
+  server_discord ServerDiscord @relation(fields: [server_discord_id], references: [id])
+  checkpoints    Checkpoint[]
+  owner          User          @relation("CampaignOwner", fields: [owner_id], references: [id])
+  characters     Character[]
+}
+
+model User {
+  id               Int      @id @default(autoincrement())
+  discord_id       String
+  discord_username String
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  // Relations
+  characters Character[]
+  campaigns  Campaign[]  @relation("CampaignOwner")
+}
+
+model Checkpoint {
+  id          Int      @id @default(autoincrement())
+  summary     String
+  id_campaign Int
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  // Relations
+  campaign Campaign @relation(fields: [id_campaign], references: [id])
+}
+
+model BasicAtributte {
+  id           Int      @id @default(autoincrement())
+  strength     Int
+  intelligence Int
+  agility      Int
+  character_id Int      @unique
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  // Relations — 1:1
+  character Character @relation(fields: [character_id], references: [id])
+}
+
+model Character {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  id_campaign Int
+  id_player   Int
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  // Relations
+  campaign       Campaign        @relation(fields: [id_campaign], references: [id])
+  player         User            @relation(fields: [id_player], references: [id])
+  basicAtributes BasicAtributte?
+}
