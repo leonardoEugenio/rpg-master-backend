@@ -90,18 +90,18 @@ model Character {
   player         User            @relation(fields: [id_player], references: [id])
   basicAtributes BasicAtributte?
 
-  actions        Action[]
+  actions Action[]
 }
 
 model Action {
-  id               Int      @id @default(autoincrement())
-  summary          String
-  sumary_response  String
-  is_success       Boolean
-  created_at       DateTime @default(now())
-  updated_at       DateTime @updatedAt
-  id_character     Int
+  id              Int      @id @default(autoincrement())
+  summary         String
+  sumary_response String
+  is_success      Boolean
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+  id_character    Int
 
   // Relations
-  character        Character @relation(fields: [id_character], references: [id])
+  character Character @relation(fields: [id_character], references: [id])
 }
