@@ -10,12 +10,12 @@ datasource db {
 
 model ServerDiscord {
   id                   Int      @id @default(autoincrement())
-  server_id            Int
+  server_id            String
   id_channel_mannager  String
   id_channel_create_cp String
   prefix               String   @default("!")
   created_at           DateTime @default(now())
-  updated_at           DateTime @updatedAt
+  updated_at           DateTime @updatedAt @default(now())
 
   // Relations
   campaigns Campaign[]
@@ -23,9 +23,9 @@ model ServerDiscord {
 
 model Campaign {
   id         Int      @id @default(autoincrement())
-  tema       String
+  theme      String
   title      String
-  status     Boolean
+  status     Boolean  @default(true)
   channel_id String
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
@@ -45,7 +45,7 @@ model User {
   discord_id       String
   discord_username String
   created_at       DateTime @default(now())
-  updated_at       DateTime @updatedAt
+  updated_at       DateTime @updatedAt @default(now())
 
   // Relations
   characters Character[]
@@ -57,7 +57,7 @@ model Checkpoint {
   summary     String
   id_campaign Int
   created_at  DateTime @default(now())
-  updated_at  DateTime @updatedAt
+  updated_at  DateTime @updatedAt @default(now())
 
   // Relations
   campaign Campaign @relation(fields: [id_campaign], references: [id])
@@ -70,7 +70,7 @@ model BasicAtributte {
   agility      Int
   character_id Int      @unique
   created_at   DateTime @default(now())
-  updated_at   DateTime @updatedAt
+  updated_at   DateTime @updatedAt @default(now())
 
   // Relations — 1:1
   character Character @relation(fields: [character_id], references: [id])
@@ -83,7 +83,7 @@ model Character {
   id_campaign Int
   id_player   Int
   created_at  DateTime @default(now())
-  updated_at  DateTime @updatedAt
+  updated_at  DateTime @updatedAt @default(now())
 
   // Relations
   campaign       Campaign        @relation(fields: [id_campaign], references: [id])
@@ -99,7 +99,7 @@ model Action {
   sumary_response String
   is_success      Boolean
   created_at      DateTime @default(now())
-  updated_at      DateTime @updatedAt
+  updated_at      DateTime @updatedAt @default(now())
   id_character    Int
 
   // Relations
