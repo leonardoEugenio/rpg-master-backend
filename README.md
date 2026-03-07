@@ -21,8 +21,9 @@ POSTGRES_DB=rpg_master
 ```
 
 4. Execute o comando `docker-compose up -d` para iniciar o banco de dados e o servidor
-5. Execute o comando `npm run start:dev` para iniciar o servidor
-6. Abra o navegador e acesse `http://localhost:3000/docs`
+5. Criar banco pelo prisma `npx prisma migrate dev --name init --create-only`
+6. Execute o comando `npm run start:dev` para iniciar o servidor
+7. Abra o navegador e acesse `http://localhost:3000/docs`
 
 ## Estrutura do projeto
 
@@ -38,50 +39,62 @@ rpg-master-backend/
 │
 ├── prisma/
 │   ├── schema.prisma
-│   └── prisma.config.ts
+│   └── seed.ts
 │
 ├── src/
+│
 │   ├── main.ts
 │   ├── app.module.ts
-│   │
+│
 │   ├── api/
 │   │   ├── api.module.ts
-│   │   └── (controllers e DTOs da API REST)
+│   │   ├── controllers/
+│   │   │   ├── campaign.controller.ts
+│   │   │   ├── character.controller.ts
+│   │   │   └── user.controller.ts
+│   │   └── dto/
 │   │
 │   ├── bot/
 │   │   ├── bot.module.ts
 │   │   ├── discord.client.ts
+│   │   │
 │   │   ├── commands/
 │   │   │   ├── create-campaign.command.ts
-│   │   │   ├── start-cp.command.ts
+│   │   │   ├── start-campaign.command.ts
 │   │   │   └── help.command.ts
+│   │   │
 │   │   └── events/
 │   │       ├── ready.event.ts
-│   │       ├── messageCreate.event.ts
-│   │       └── interactionCreate.event.ts
-│   │
-│   ├── domain/
+│   │       ├── interactionCreate.event.ts
+│   │       └── messageCreate.event.ts
+│
+│   ├── modules/
 │   │   ├── campaign/
 │   │   │   ├── campaign.module.ts
 │   │   │   ├── campaign.service.ts
 │   │   │   └── campaign.repository.ts
-│   │   ├── user/
-│   │   ├── server/
+│   │   │
 │   │   ├── character/
-│   │   └── checkpoint/
+│   │   │   ├── character.module.ts
+│   │   │   ├── character.service.ts
+│   │   │   └── character.repository.ts
+│   │   │
+│   │   ├── user/
+│   │   │   ├── user.module.ts
+│   │   │   ├── user.service.ts
+│   │   │   └── user.repository.ts
+│   │   │
+│   │   └── server/
 │   │
 │   ├── common/
-│       ├── decorators/
-│       ├── filters/
-│       │   ├── is-admin.decorator.ts
-│       └── utils/
-│   
+│   │   ├── decorators/
+│   │   ├── filters/
+│   │   ├── guards/
+│   │   └── utils/
 │
-├── .env
 ├── docker-compose.yml
+├── .env
 ├── package.json
-├── README.md
-├── prisma.config.ts
 └── tsconfig.json
 ```
 
