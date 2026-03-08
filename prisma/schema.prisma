@@ -15,7 +15,7 @@ model ServerDiscord {
   id_channel_create_cp String
   prefix               String   @default("!")
   created_at           DateTime @default(now())
-  updated_at           DateTime @updatedAt @default(now())
+  updated_at           DateTime @default(now()) @updatedAt
 
   // Relations
   campaigns Campaign[]
@@ -42,10 +42,10 @@ model Campaign {
 
 model User {
   id               Int      @id @default(autoincrement())
-  discord_id       String
-  discord_username String
+  discord_id       String   @unique
+  discord_username String   @unique
   created_at       DateTime @default(now())
-  updated_at       DateTime @updatedAt @default(now())
+  updated_at       DateTime @default(now()) @updatedAt
 
   // Relations
   characters Character[]
@@ -57,7 +57,7 @@ model Checkpoint {
   summary     String
   id_campaign Int
   created_at  DateTime @default(now())
-  updated_at  DateTime @updatedAt @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
 
   // Relations
   campaign Campaign @relation(fields: [id_campaign], references: [id])
@@ -70,7 +70,7 @@ model BasicAtributte {
   agility      Int
   character_id Int      @unique
   created_at   DateTime @default(now())
-  updated_at   DateTime @updatedAt @default(now())
+  updated_at   DateTime @default(now()) @updatedAt
 
   // Relations — 1:1
   character Character @relation(fields: [character_id], references: [id])
@@ -83,7 +83,7 @@ model Character {
   id_campaign Int
   id_player   Int
   created_at  DateTime @default(now())
-  updated_at  DateTime @updatedAt @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
 
   // Relations
   campaign       Campaign        @relation(fields: [id_campaign], references: [id])
@@ -99,7 +99,7 @@ model Action {
   sumary_response String
   is_success      Boolean
   created_at      DateTime @default(now())
-  updated_at      DateTime @updatedAt @default(now())
+  updated_at      DateTime @default(now()) @updatedAt
   id_character    Int
 
   // Relations
