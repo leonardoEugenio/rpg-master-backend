@@ -1,43 +1,28 @@
 import { Client, Events, Interaction } from 'discord.js';
-import { createCampaignModal } from '../modals/create-campaign.modal';
+import { CommandsHandler } from './commands.handler';
+import { ModalsHandler } from './modals.handler';
 
 export function registerInteractionListener(client: Client) {
-  // eslint-disable-next-line @typescript-eslint/no-misused-promises
-  client.on(Events.InteractionCreate, async (interaction: Interaction) => {
-    if (interaction.isChatInputCommand()) {
-      if (interaction.commandName === 'ping') {
-        try {
-          await interaction.reply('Pong!');
-        } catch (err) {
-          console.error('Erro ao responder ping:', err);
+  const commandsHandler = new CommandsHandler();
+  const modalsHandler = new ModalsHandler();
+
+  client.on(Events.InteractionCreate, (interaction: Interaction) => {
+    // Marca explicitamente a Promise como ignorada
+    void (async () => {
+      try {
+        if (interaction.isChatInputCommand()) {
+          await commandsHandler.handle(interaction);
+        } else if (interaction.isModalSubmit()) {
+          await modalsHandler.handle(interaction);
         }
-        return;
-      }
-
-      if (interaction.commandName === 'create-campaign') {
-        try {
-          await interaction.showModal(createCampaignModal());
-        } catch (err) {
-          console.error('Erro ao abrir modal:', err);
-        }
-        return;
-      }
-    }
-
-    if (interaction.isModalSubmit()) {
-      if (interaction.customId === 'create-campaign') {
-        try {
-          const title = interaction.fields.getTextInputValue('title');
-          const theme = interaction.fields.getTextInputValue('theme');
-
+      } catch (err) {
+        console.error('Erro ao processar interação:', err);
+        if (interaction.isRepliable())
           await interaction.reply({
-            content: `📖 Campanha criada!\nTítulo: **${title}**\nTema: **${theme}**`,
+            content: '❌ Ocorreu um erro.',
             ephemeral: true,
           });
-        } catch (err) {
-          console.error('Erro ao submeter modal:', err);
-        }
       }
-    }
+    })();
   });
 }

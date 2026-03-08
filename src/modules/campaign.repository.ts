@@ -5,17 +5,22 @@ import { PrismaService } from '../database/prisma.service';
 export class CampaignRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(params: { title: string; theme: string; ownerId: number }) {
-    const { title, theme, ownerId } = params;
+  async create(params: {
+    title: string;
+    theme: string;
+    ownerId: number;
+    channelId: string;
+  }) {
+    const { title, theme, ownerId, channelId } = params;
 
     return this.prisma.campaign.create({
       data: {
-        title: title,
-        tema: theme,
+        title,
+        theme,
         owner_id: ownerId,
-        channel_id: '1479943280119648339',
+        channel_id: channelId,
         status: true,
-        server_discord_id: 1,
+        server_discord_id: 4,
       },
     });
   }
