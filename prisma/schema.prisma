@@ -6,50 +6,41 @@ datasource db {
   provider = "postgresql"
 }
 
-// MODELS ----------------------------------------------------
-
 model ServerDiscord {
-  id                   Int      @id @default(autoincrement())
-  server_id            Int
+  id                   Int        @id @default(autoincrement())
+  server_id            String
   id_channel_mannager  String
   id_channel_create_cp String
-  prefix               String   @default("!")
-  created_at           DateTime @default(now())
-  updated_at           DateTime @updatedAt
-
-  // Relations
-  campaigns Campaign[]
+  prefix               String     @default("!")
+  created_at           DateTime   @default(now())
+  updated_at           DateTime   @default(now()) @updatedAt
+  campaigns            Campaign[]
 }
 
 model Campaign {
-  id         Int      @id @default(autoincrement())
-  tema       String
-  title      String
-  status     Boolean
-  channel_id String
-  created_at DateTime @default(now())
-  updated_at DateTime @updatedAt
-
+  id                Int           @id @default(autoincrement())
+  title             String
+  status            Boolean       @default(true)
+  channel_id        String        @unique
+  created_at        DateTime      @default(now())
+  updated_at        DateTime      @updatedAt
   owner_id          Int
   server_discord_id Int
-
-  // Relations
-  server_discord ServerDiscord @relation(fields: [server_discord_id], references: [id])
-  checkpoints    Checkpoint[]
-  owner          User          @relation("CampaignOwner", fields: [owner_id], references: [id])
-  characters     Character[]
+  theme             String
+  owner             User          @relation("CampaignOwner", fields: [owner_id], references: [id])
+  server_discord    ServerDiscord @relation(fields: [server_discord_id], references: [id])
+  characters        Character[]
+  checkpoints       Checkpoint[]
 }
 
 model User {
-  id               Int      @id @default(autoincrement())
-  discord_id       String
-  discord_username String
-  created_at       DateTime @default(now())
-  updated_at       DateTime @updatedAt
-
-  // Relations
-  characters Character[]
-  campaigns  Campaign[]  @relation("CampaignOwner")
+  id               Int         @id @default(autoincrement())
+  discord_id       String      @unique
+  discord_username String      @unique
+  created_at       DateTime    @default(now())
+  updated_at       DateTime    @default(now()) @updatedAt
+  campaigns        Campaign[]  @relation("CampaignOwner")
+  characters       Character[]
 }
 
 model Checkpoint {
@@ -57,51 +48,42 @@ model Checkpoint {
   summary     String
   id_campaign Int
   created_at  DateTime @default(now())
-  updated_at  DateTime @updatedAt
-
-  // Relations
-  campaign Campaign @relation(fields: [id_campaign], references: [id])
+  updated_at  DateTime @default(now()) @updatedAt
+  campaign    Campaign @relation(fields: [id_campaign], references: [id])
 }
 
 model BasicAtributte {
-  id           Int      @id @default(autoincrement())
+  id           Int       @id @default(autoincrement())
   strength     Int
   intelligence Int
   agility      Int
-  character_id Int      @unique
-  created_at   DateTime @default(now())
-  updated_at   DateTime @updatedAt
-
-  // Relations — 1:1
-  character Character @relation(fields: [character_id], references: [id])
+  character_id Int       @unique
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @default(now()) @updatedAt
+  character    Character @relation(fields: [character_id], references: [id])
 }
 
 model Character {
-  id          Int      @id @default(autoincrement())
-  name        String
-  description String
-  id_campaign Int
-  id_player   Int
-  created_at  DateTime @default(now())
-  updated_at  DateTime @updatedAt
-
-  // Relations
+  id             Int             @id @default(autoincrement())
+  name           String
+  description    String
+  id_campaign    Int
+  id_player      Int
+  created_at     DateTime        @default(now())
+  updated_at     DateTime        @default(now()) @updatedAt
+  actions        Action[]
+  basicAtributes BasicAtributte?
   campaign       Campaign        @relation(fields: [id_campaign], references: [id])
   player         User            @relation(fields: [id_player], references: [id])
-  basicAtributes BasicAtributte?
-
-  actions Action[]
 }
 
 model Action {
-  id              Int      @id @default(autoincrement())
+  id              Int       @id @default(autoincrement())
   summary         String
   sumary_response String
   is_success      Boolean
-  created_at      DateTime @default(now())
-  updated_at      DateTime @updatedAt
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @default(now()) @updatedAt
   id_character    Int
-
-  // Relations
-  character Character @relation(fields: [id_character], references: [id])
+  character       Character @relation(fields: [id_character], references: [id])
 }
