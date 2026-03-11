@@ -6,8 +6,11 @@ const commands = [
   new SlashCommandBuilder()
     .setName('create-campaign')
     .setDescription('Criar uma nova campanha'),
-
-  new SlashCommandBuilder().setName('ping').setDescription('Teste de comando'),
+  new SlashCommandBuilder()
+    .setName('init-rpg-master')
+    .setDescription(
+      'Iniciar o bot RPG Master, criar o servidor e configurar as regras',
+    ),
 ].map((cmd) => cmd.toJSON());
 
 const rest = new REST({ version: '10' }).setToken(
