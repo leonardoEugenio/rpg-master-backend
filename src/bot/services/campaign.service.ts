@@ -1,4 +1,3 @@
-// src/bot/services/campaign.service.ts
 import { Injectable } from '@nestjs/common';
 import { Guild, TextChannel, ChannelType } from 'discord.js';
 import { CampaignRepository } from '../../modules/campaign.repository';

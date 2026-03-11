@@ -10,7 +10,8 @@ export function registerInteractionListener(client: Client) {
     // Marca explicitamente a Promise como ignorada
     void (async () => {
       try {
-        if (interaction.isChatInputCommand()) {
+        console.log(interaction.isButton());
+        if (interaction.isChatInputCommand() || interaction.isButton()) {
           await commandsHandler.handle(interaction);
         } else if (interaction.isModalSubmit()) {
           await modalsHandler.handle(interaction);

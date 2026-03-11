@@ -19,7 +19,7 @@ export function initDSServerModal() {
     .setRequired(true);
 
   const prefix = new TextInputBuilder()
-    .setCustomId('prefix para comandos')
+    .setCustomId('prefix')
     .setLabel('Prefixo do bot')
     .setStyle(TextInputStyle.Short)
     .setValue('!')
